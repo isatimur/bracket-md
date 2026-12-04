@@ -17,7 +17,7 @@ One tournament is one YAML file (JSON also works). The JSON Schema is in [../sch
 | `layout` | no | `auto` (default), `one-sided` or `two-sided`. Auto draws two sides from 32 slots up. |
 | `blank` | no | `true` prints the empty bracket. The `--blank` flag does the same. |
 | `theme` | no | `arena` (default), `club`, `neon`, `chalk` or `bake`. See [themes.md](themes.md). |
-| `paper` | no | `a4` (default), `letter` or `a3`. |
+| `paper` | no | `a4` (default), `letter` or `a3`. Use `a3` for 32 entrants or more: on A4 or Letter the names print below 6 pt. |
 | `orientation` | no | `landscape` (default) or `portrait`. |
 | `lang` | no | Language tag, default `en`. `ar`, `he`, `fa` and `ur` set the page right to left. |
 

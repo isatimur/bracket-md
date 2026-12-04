@@ -586,7 +586,7 @@ export function buildModel(doc, { blank = false } = {}) {
     ents = ents.map((e) => ({ name: '', seed: e.seed, blank: true }));
   } else if (ents.some((e) => e.blank)) results = [];
   const o = { blank: asBlank || ents.some((e) => e.blank) };
-  if (!o.blank && ents.length > 32 && format === 'single' && (doc.paper ?? 'a4') !== 'a3') warnings.push(`${ents.length} entrants are small on A4 or Letter; use --paper a3 for a readable print`);
+  if (!o.blank && ents.length >= 32 && format === 'single' && (doc.paper ?? 'a4') !== 'a3') warnings.push(`${ents.length} entrants print below 6 pt on A4 or Letter; use --paper a3 for a readable print`);
   const model = format === 'roundrobin'
     ? buildRoundRobin(ents, doc, rounds, results, points, o, errors)
     : buildElimination(format, ents, doc, rounds, results, o, errors);
