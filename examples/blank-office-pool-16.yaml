@@ -1,0 +1,9 @@
+# A blank bracket for sixteen. Print it, write the names in, fill in winners by hand.
+event: Office Pool Bracket
+subtitle: Write the names in the first column. Write each winner on the line to the right.
+date: ____________
+venue: ____________
+format: single
+entrants: 16
+blank: true
+theme: arena

@@ -1,0 +1,37 @@
+# Eight players, double elimination. Lose twice and you are out.
+# The winner of the losers bracket must beat the winners-bracket champion twice,
+# so game 15 is played only when the losers side wins game 14.
+event: Thursday Game Night Showdown
+kicker: The Meeple Room
+subtitle: Best score takes the game. Scores are victory points.
+date: Thursday 5 November
+venue: Table 3
+format: double
+theme: chalk
+
+entrants:
+  - Marigold Finch
+  - Dev Okonkwo
+  - Saskia Lund
+  - Tomasz Wren
+  - Aiko Brandt
+  - Bram Castellan
+  - Noor Haddad
+  - Lucía Marrow
+
+results:
+  - { players: [Marigold Finch, Lucía Marrow], score: 62-48 }
+  - { players: [Tomasz Wren, Aiko Brandt], score: 51-58 }
+  - { players: [Dev Okonkwo, Noor Haddad], score: 66-40 }
+  - { players: [Saskia Lund, Bram Castellan], score: 44-57 }
+  - { match: 5, winner: Marigold Finch, score: 60-52 }
+  - { match: 6, winner: Dev Okonkwo, score: 63-59 }
+  - { match: 7, winner: Dev Okonkwo, score: 70-61 }
+  - { match: 8, winner: Tomasz Wren, score: 55-50 }
+  - { match: 9, winner: Saskia Lund, score: 49-45 }
+  - { match: 10, winner: Bram Castellan, score: 58-47 }
+  - { match: 11, winner: Aiko Brandt, score: 61-53 }
+  - { match: 12, winner: Aiko Brandt, score: 57-56 }
+  - { match: 13, winner: Marigold Finch, score: 64-52 }
+  - { match: 14, winner: Marigold Finch, score: 67-60 }
+  - { match: 15, winner: Dev Okonkwo, score: 72-65 }

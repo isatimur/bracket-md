@@ -1,0 +1,37 @@
+# Six teams play each other once. A win is 3 points, a draw 1. Scores are quiz points.
+event: Tuesday Night Quiz League
+kicker: The Copper Kettle
+subtitle: Five rounds, three tables, one trophy
+venue: The back room
+format: roundrobin
+theme: chalk
+
+entrants:
+  - Quizzy Rascals
+  - Les Quizerables
+  - Know It Owls
+  - The Fact Fridge
+  - Question Marks
+  - Brain Cell Count
+
+rounds:
+  - { name: Week 1, date: Tue 6 Oct }
+  - { name: Week 2, date: Tue 13 Oct }
+  - { name: Week 3, date: Tue 20 Oct }
+  - { name: Week 4, date: Tue 27 Oct }
+  - { name: Week 5, date: Tue 3 Nov }
+
+results:
+  - { players: [Quizzy Rascals, Les Quizerables], score: 48-52 }
+  - { players: [Quizzy Rascals, Know It Owls], score: 55-55 }
+  - { players: [Quizzy Rascals, The Fact Fridge], score: 61-47 }
+  - { players: [Quizzy Rascals, Question Marks], score: 50-44 }
+  - { players: [Quizzy Rascals, Brain Cell Count], score: 58-49 }
+  - { players: [Les Quizerables, Know It Owls], score: 44-51 }
+  - { players: [Les Quizerables, The Fact Fridge], score: 62-58 }
+  - { players: [Les Quizerables, Question Marks], score: 49-49 }
+  - { players: [Les Quizerables, Brain Cell Count], score: 60-41 }
+  - { players: [Know It Owls, The Fact Fridge], score: 53-50 }
+  - { players: [Know It Owls, Question Marks], score: 47-52 }
+  - { players: [Know It Owls, Brain Cell Count], score: 56-40 }
+  - { players: [The Fact Fridge, Question Marks], score: 45-51 }

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/bracket-md/main/schema/bracket-md.schema.json",
+  "title": "Bracket MD event",
+  "description": "One tournament: the entrants, the format and the results so far, rendered to a print-ready bracket or round-robin table.",
+  "type": "object",
+  "required": ["event", "entrants"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "event": { "type": "string", "minLength": 1, "maxLength": 90, "description": "The name of the tournament." },
+    "kicker": { "type": "string", "maxLength": 40, "description": "A short label above the name, such as a club or a class." },
+    "subtitle": { "type": "string", "maxLength": 140, "description": "One line under the name." },
+    "date": { "type": "string", "maxLength": 60, "description": "When it happens, as text." },
+    "venue": { "type": "string", "maxLength": 80, "description": "Where it happens." },
+    "footer": { "type": "string", "maxLength": 140, "description": "One line at the foot of the page." },
+    "format": { "enum": ["single", "double", "roundrobin"], "default": "single" },
+    "entrants": {
+      "description": "A list of names (2 to 64 for single, 3 to 32 for double, 2 to 20 for round robin), or a whole number for a blank bracket.",
+      "oneOf": [
+        { "type": "integer", "minimum": 2, "maximum": 64 },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "oneOf": [
+              { "type": "string", "minLength": 1, "maxLength": 40 },
+              {
+                "type": "object",
+                "required": ["name"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+                  "seed": { "type": "integer", "minimum": 1, "description": "1 is the strongest. Unseeded entrants fill the free seeds in list order." }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rounds": {
+      "type": "array",
+      "description": "Names and dates for the rounds, first round first. Leave a name out to keep the default.",
+      "items": {
+        "oneOf": [
+          { "type": "string", "maxLength": 30 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string", "maxLength": 30 }, "date": { "type": "string", "maxLength": 30 } }
+          }
+        ]
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "Results so far. Name the game with \"match\" (its number) or \"players\" (the two names).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "match": { "type": "integer", "minimum": 1, "description": "The game number. Run the matches command to see them." },
+          "players": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" }, "description": "The two players. The score is written in this order." },
+          "winner": { "type": "string", "description": "The winner. Optional when players and a score are given." },
+          "score": { "type": "string", "maxLength": 24, "description": "Such as 3-1. With only match, write the winner first." },
+          "draw": { "type": "boolean", "description": "Round robin only." }
+        }
+      }
+    },
+    "points": {
+      "type": "object",
+      "description": "Round robin points. Default 3 for a win, 1 for a draw, 0 for a loss.",
+      "additionalProperties": false,
+      "properties": {
+        "win": { "type": "number", "minimum": 0, "maximum": 100 },
+        "draw": { "type": "number", "minimum": 0, "maximum": 100 },
+        "loss": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "thirdPlace": { "type": "boolean", "description": "Add a third-place game. Single elimination only." },
+    "layout": { "enum": ["auto", "one-sided", "two-sided"], "default": "auto", "description": "Auto draws two sides from 32 slots up." },
+    "blank": { "type": "boolean", "description": "Print the empty bracket: no names, no results." },
+    "theme": { "enum": ["arena", "club", "neon", "chalk", "bake"], "default": "arena" },
+    "paper": { "enum": ["a4", "letter", "a3"], "default": "a4" },
+    "orientation": { "enum": ["landscape", "portrait"], "default": "landscape" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  }
+}

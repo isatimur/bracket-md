@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday Game Night Showdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--w:297mm;--h:210mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  padding:var(--pad,12mm);box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.2);overflow-wrap:anywhere}
+.hd{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.hd-main{min-width:0}
+.meta{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2em 1.4em;text-align:end}
+.stage{flex:1 1 0;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;flex:none;width:calc(var(--bw)*var(--s)*1px);height:calc(var(--bh)*var(--s)*1px)}
+.bracket{position:absolute;left:0;top:0;width:calc(var(--bw)*1px);height:calc(var(--bh)*1px);transform:scale(var(--s));transform-origin:0 0;direction:ltr;font-size:12px;line-height:1.2}
+.sheet{background:var(--paper);color:var(--ink)}
+.links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ln{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round}
+.ln.on{stroke:var(--accent)}
+.m{box-shadow:0 0 0 1px var(--line)}
+.s{background:var(--slot)}
+.s+.s{border-top:1px solid var(--line)}
+.s.win{background:var(--win-bg);color:var(--win-ink);font-weight:700}
+.s.lose{color:var(--dim)}
+.s.bye,.s.tbd{color:var(--dim)}
+.s.bye .nm{font-style:italic}
+.sd{color:var(--dim);font-size:.8em}
+.mn{background:var(--paper);color:var(--dim)}
+.s.line .nm{align-self:stretch;background:linear-gradient(var(--dim),var(--dim)) 0 calc(100% - 4px)/100% 1px no-repeat}
+.m.cond{opacity:.72}
+.m.dead{opacity:.35}
+.ln.dash{stroke-dasharray:3 4}
+.ln.bye{stroke-dasharray:2 3}
+.m{position:absolute;width:var(--sw);height:calc(var(--sh)*2)}
+.s{display:flex;align-items:center;gap:4px;height:var(--sh);padding:0 5px;overflow:hidden;white-space:nowrap}
+.sd{flex:none;min-width:1.5em;text-align:center;font-style:normal}
+.nm{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:inherit;unicode-bidi:plaintext;text-align:start}
+.sc{flex:none;min-width:1.4em;text-align:center;font-style:normal}
+.mn{position:absolute;left:0;top:-9px;z-index:2;font-size:8px;line-height:9px;padding:0 3px}
+.sd:empty{visibility:hidden}
+.ml{position:absolute;left:24px;bottom:calc(100% + 3px);white-space:nowrap}
+.rh{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;height:34px;white-space:nowrap}
+.rh.center,.rh.right{text-align:start}
+.rh i{font-style:normal}
+.sect{position:absolute;white-space:nowrap}
+.champ{position:absolute}
+.champ .cl{position:absolute;left:0;bottom:calc(100% + 3px);white-space:nowrap}
+.champ .s{height:100%;justify-content:center;text-align:center}
+.champ .nm{text-align:center}
+.s.bye .nm{text-align:center}
+.s.lbl .nm{font-size:.85em}
+.ft{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:6mm}
+.xt{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.xt td,.xt th{text-align:center;overflow:hidden;white-space:nowrap;padding:0 2px}
+.xt td.nm-c{text-align:start;padding:0 8px}
+.xt td.nm-c b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:inherit;unicode-bidi:plaintext}
+.rr{display:flex;gap:36px;align-items:flex-start}
+.fx{display:flex;gap:22px;align-items:flex-start}
+.fx-col{width:290px;display:flex;flex-direction:column;gap:10px}
+.fx-r h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:inherit}
+.fx-r h3 i{font-style:normal}
+.fx-r ol{list-style:none}
+.fx-r li{display:grid;grid-template-columns:20px 1fr 42px 1fr;align-items:center;height:20px;gap:3px}
+.fx-r li>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.fx-r .fa{text-align:end}.fx-r .fs{text-align:center}
+.cbar{display:flex;align-items:center;gap:12px;height:44px;margin-top:16px;padding:0 12px}
+.cbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit;unicode-bidi:plaintext}
+.pv{flex:none;width:calc(var(--w)*var(--z));display:flex;flex-direction:column;gap:10px}
+.pvb{width:calc(var(--w)*var(--z));height:calc(var(--h)*var(--z));overflow:hidden}
+.pvb>.sheet{transform:scale(var(--z));transform-origin:0 0}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--w);height:var(--h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none}
+}
+
+.theme-club{--paper:#f5efde;--ink:#1d2a22;--line:#7d7867;--accent:#7b1e2b;--slot:#fbf7ea;--win-bg:#fbf7ea;--win-ink:#1d2a22;--dim:#7c7766;--pad:14mm;
+  font-family:"EB Garamond","Cormorant Garamond",Garamond,"Iowan Old Style",Georgia,"Noto Serif KR","Apple Myungjo","Noto Naskh Arabic",serif;
+  padding-top:17mm;padding-bottom:13mm}
+.theme-club::before,.theme-club::after{content:"";position:absolute;left:0;right:0;height:7mm;background:repeating-conic-gradient(#1f4a36 0 25%,#f5efde 0 50%) 0 0/7mm 7mm}
+.theme-club::before{top:0}
+.theme-club::after{bottom:0;height:3.5mm}
+.theme-club .hd{flex-direction:column;align-items:center;text-align:center;gap:1.4mm;padding-bottom:3mm;margin-bottom:2mm;border-bottom:3px double var(--ink)}
+.theme-club .kicker{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:11pt;letter-spacing:.3em;text-transform:uppercase;color:#1f4a36}
+.theme-club .event{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:29pt;line-height:1.02;letter-spacing:.07em;text-transform:uppercase}
+.theme-club .sub{font-style:italic;font-size:14pt;color:#4a4636;margin-top:.8mm}
+.theme-club .meta{justify-content:center;font-size:11pt;letter-spacing:.06em;font-variant:small-caps;color:#3a3a2e}
+.theme-club .meta li+li::before{content:"\25C6";color:var(--accent);font-size:.6em;margin-inline-end:1.3em;vertical-align:.15em}
+.theme-club .rh b{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.theme-club .rh i{font-style:italic;font-size:12.5px;color:#4a4636;margin-top:1px}
+.theme-club .sect{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#1f4a36}
+.theme-club .m{box-shadow:0 0 0 1px var(--ink),0 0 0 3px var(--paper),0 0 0 4px #8a8574}
+.theme-club .s{font-size:15px;font-weight:500}
+.theme-club .s+.s{border-top:1px solid var(--ink)}
+.theme-club .s.win{font-weight:700}
+.theme-club .s.win .nm{color:var(--accent)}
+.theme-club .s.lose{color:#7c7766}
+.theme-club .s.bye,.theme-club .s.tbd{background:#efe8d3}
+.theme-club .s.line{background:var(--slot)}
+.theme-club .sd{font-style:italic;font-size:12px;color:#7c7766}
+.theme-club .sc{font-weight:700;font-size:14px;font-variant-numeric:lining-nums}
+.theme-club .mn{background:var(--paper);font-style:italic;font-size:9.5px;color:#4a4636;top:-10px}
+.theme-club .ml{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#1f4a36}
+.theme-club .ln{stroke:#6b6757;stroke-width:1.2}
+.theme-club .ln.on{stroke:var(--accent);stroke-width:1.9}
+.theme-club .champ .cl{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.theme-club .champ .cl::before{content:"\265B\00a0"}
+.theme-club .champ .s{background:var(--slot);font-size:20px;font-style:italic;box-shadow:0 0 0 1px var(--accent),0 0 0 3px var(--paper),0 0 0 4px var(--accent)}
+.theme-club .champ .s.win{color:var(--accent);font-weight:700}
+.theme-club .ft{font-size:10pt;font-style:italic;color:#4a4636;padding-top:1.6mm}
+.theme-club .brand{font-variant:small-caps;letter-spacing:.14em;font-style:normal}
+.theme-club .xt th{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#1f4a36;border-bottom:3px double var(--ink)}
+.theme-club .xt td{border-bottom:1px solid #c9c2a8;font-size:15px;background:var(--slot)}
+.theme-club .xt td.rk{font-style:italic;color:#7c7766}
+.theme-club .xt td.nm-c b{font-size:16.5px;font-weight:600}
+.theme-club .xt td.x{border-inline-start:1px solid #e0d9c0;font-size:14px}
+.theme-club .xt td.x.w{background:#e1ead6;color:#1f4a36;font-weight:700}
+.theme-club .xt td.x.l{color:var(--accent)}
+.theme-club .xt td.x.d{background:#f1e8c2;color:#6a5a1f}
+.theme-club .xt td.x.self{background:repeating-linear-gradient(135deg,#e2dcc6 0 3px,#f5efde 3px 6px)}
+.theme-club .xt td.pts{font-weight:700;font-size:17px;color:var(--accent)}
+.theme-club .xt tr.lead td{background:#e1ead6}
+.theme-club .fx-r h3{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--ink);margin-bottom:2px}
+.theme-club .fx-r h3 i{font-style:italic;letter-spacing:0;text-transform:none;color:#4a4636;font-weight:500}
+.theme-club .fx-r li{font-size:15px}
+.theme-club .fx-r .fn{font-style:italic;color:#7c7766;font-size:11px}
+.theme-club .fx-r .fs{font-weight:700;color:var(--accent)}
+.theme-club .fx-r .win{font-weight:700}
+.theme-club .fx-r .line{background:linear-gradient(var(--dim),var(--dim)) 0 calc(100% - 3px)/100% 1px no-repeat}
+.theme-club .cbar{background:var(--slot);box-shadow:0 0 0 1px var(--accent),0 0 0 3px var(--paper),0 0 0 4px var(--accent)}
+.theme-club .cbar .cl{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.theme-club .cbar b{font-size:21px;font-style:italic;font-weight:600}
+.theme-club .cbar b.line{align-self:stretch;background:linear-gradient(var(--dim),var(--dim)) 0 calc(100% - 9px)/100% 1px no-repeat}
+
+</style>
+</head>
+<body>
+<article class="sheet theme-club" data-kind="elim" data-scale="1.063" style="--w:297mm;--h:210mm;--bw:956;--bh:464;--s:1.063;--sw:168px;--sh:21px">
+<header class="hd"><div class="hd-main"><p class="kicker" dir="auto">The Meeple Room</p><h1 class="event" dir="auto">Thursday Game Night Showdown</h1><p class="sub" dir="auto">Best score takes the game. Scores are victory points.</p></div><ul class="meta"><li dir="auto">Thursday 5 November</li><li dir="auto">Table 3</li><li>Double elimination · 8 entrants</li><li>14 of 14 games played</li></ul></header>
+<div class="stage"><div class="fit"><div class="bracket" role="group" aria-label="Double elimination" data-w="956" data-h="464" data-max="1.7">
+<svg class="links" width="956" height="464" viewBox="0 0 956 464" aria-hidden="true"><path class="ln on" d="M174 99H187V125H200"/><path class="ln on" d="M174 151H187V125H200"/><path class="ln on" d="M174 203H187V229H200"/><path class="ln on" d="M174 255H187V229H200"/><path class="ln on" d="M368 125H381V177H394"/><path class="ln on" d="M368 229H381V177H394"/><path class="ln on" d="M174 385H187V385H200"/><path class="ln on" d="M174 437H187V437H200"/><path class="ln on" d="M368 385H381V411H394"/><path class="ln on" d="M368 437H381V411H394"/><path class="ln on" d="M562 411H575V411H588"/><path class="ln on" d="M562 177H769V294H782"/><path class="ln on" d="M756 411H769V294H782"/><path class="ln" d="M866 273V221"/></svg>
+<div class="rh left" data-r="1" style="left:6px;top:32px;width:168px"><b dir="auto">Winners round 1</b></div>
+<div class="rh left" data-r="2" style="left:200px;top:32px;width:168px"><b dir="auto">Winners round 2</b></div>
+<div class="rh left" data-r="3" style="left:394px;top:32px;width:168px"><b dir="auto">Winners final</b></div>
+<div class="rh left" data-r="1" style="left:6px;top:326px;width:168px"><b dir="auto">Losers round 1</b></div>
+<div class="rh left" data-r="2" style="left:200px;top:326px;width:168px"><b dir="auto">Losers round 2</b></div>
+<div class="rh left" data-r="3" style="left:394px;top:326px;width:168px"><b dir="auto">Losers round 3</b></div>
+<div class="rh left" data-r="4" style="left:588px;top:326px;width:168px"><b dir="auto">Losers final</b></div>
+<div class="rh left" data-r="0" style="left:782px;top:32px;width:168px"><b dir="auto">Grand final</b></div>
+<div class="sect" style="left:6px;top:6px">Winners bracket</div>
+<div class="sect" style="left:6px;top:300px">Losers bracket</div>
+<div class="m done" style="left:6px;top:78px" data-n="1"><span class="mn">1</span><div class="s win"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">62</em></div><div class="s lose"><i class="sd">8</i><b class="nm" dir="auto">Lucía Marrow</b><em class="sc">48</em></div></div>
+<div class="m done" style="left:6px;top:130px" data-n="2"><span class="mn">2</span><div class="s lose"><i class="sd">4</i><b class="nm" dir="auto">Tomasz Wren</b><em class="sc">51</em></div><div class="s win"><i class="sd">5</i><b class="nm" dir="auto">Aiko Brandt</b><em class="sc">58</em></div></div>
+<div class="m done" style="left:6px;top:182px" data-n="3"><span class="mn">3</span><div class="s win"><i class="sd">2</i><b class="nm" dir="auto">Dev Okonkwo</b><em class="sc">66</em></div><div class="s lose"><i class="sd">7</i><b class="nm" dir="auto">Noor Haddad</b><em class="sc">40</em></div></div>
+<div class="m done" style="left:6px;top:234px" data-n="4"><span class="mn">4</span><div class="s lose"><i class="sd">3</i><b class="nm" dir="auto">Saskia Lund</b><em class="sc">44</em></div><div class="s win"><i class="sd">6</i><b class="nm" dir="auto">Bram Castellan</b><em class="sc">57</em></div></div>
+<div class="m done" style="left:200px;top:104px" data-n="5"><span class="mn">5</span><div class="s win"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">60</em></div><div class="s lose"><i class="sd">5</i><b class="nm" dir="auto">Aiko Brandt</b><em class="sc">52</em></div></div>
+<div class="m done" style="left:200px;top:208px" data-n="6"><span class="mn">6</span><div class="s win"><i class="sd">2</i><b class="nm" dir="auto">Dev Okonkwo</b><em class="sc">63</em></div><div class="s lose"><i class="sd">6</i><b class="nm" dir="auto">Bram Castellan</b><em class="sc">59</em></div></div>
+<div class="m done" style="left:394px;top:156px" data-n="7"><span class="mn">7</span><div class="s lose"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">61</em></div><div class="s win"><i class="sd">2</i><b class="nm" dir="auto">Dev Okonkwo</b><em class="sc">70</em></div></div>
+<div class="m done" style="left:6px;top:364px" data-n="8"><span class="mn">8</span><div class="s lose"><i class="sd">8</i><b class="nm" dir="auto">Lucía Marrow</b><em class="sc">50</em></div><div class="s win"><i class="sd">4</i><b class="nm" dir="auto">Tomasz Wren</b><em class="sc">55</em></div></div>
+<div class="m done" style="left:6px;top:416px" data-n="9"><span class="mn">9</span><div class="s lose"><i class="sd">7</i><b class="nm" dir="auto">Noor Haddad</b><em class="sc">45</em></div><div class="s win"><i class="sd">3</i><b class="nm" dir="auto">Saskia Lund</b><em class="sc">49</em></div></div>
+<div class="m done" style="left:200px;top:364px" data-n="10"><span class="mn">10</span><div class="s lose"><i class="sd">4</i><b class="nm" dir="auto">Tomasz Wren</b><em class="sc">47</em></div><div class="s win"><i class="sd">6</i><b class="nm" dir="auto">Bram Castellan</b><em class="sc">58</em></div></div>
+<div class="m done" style="left:200px;top:416px" data-n="11"><span class="mn">11</span><div class="s lose"><i class="sd">3</i><b class="nm" dir="auto">Saskia Lund</b><em class="sc">53</em></div><div class="s win"><i class="sd">5</i><b class="nm" dir="auto">Aiko Brandt</b><em class="sc">61</em></div></div>
+<div class="m done" style="left:394px;top:390px" data-n="12"><span class="mn">12</span><div class="s lose"><i class="sd">6</i><b class="nm" dir="auto">Bram Castellan</b><em class="sc">56</em></div><div class="s win"><i class="sd">5</i><b class="nm" dir="auto">Aiko Brandt</b><em class="sc">57</em></div></div>
+<div class="m done" style="left:588px;top:390px" data-n="13"><span class="mn">13</span><div class="s lose"><i class="sd">5</i><b class="nm" dir="auto">Aiko Brandt</b><em class="sc">52</em></div><div class="s win"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">64</em></div></div>
+<div class="m done" style="left:782px;top:273px" data-n="14"><span class="mn">14</span><div class="s lose"><i class="sd">2</i><b class="nm" dir="auto">Dev Okonkwo</b><em class="sc">60</em></div><div class="s win"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">67</em></div></div>
+<div class="m done cond" style="left:782px;top:371px" data-n="15"><span class="mn">15</span><span class="ml">Reset, if needed</span><div class="s win"><i class="sd">2</i><b class="nm" dir="auto">Dev Okonkwo</b><em class="sc">72</em></div><div class="s lose"><i class="sd">1</i><b class="nm" dir="auto">Marigold Finch</b><em class="sc">65</em></div></div>
+<div class="champ" style="left:782px;top:179px;width:168px;height:42px"><span class="cl">Champion</span><div class="s win"><b class="nm" dir="auto">Dev Okonkwo</b></div></div>
+</div></div></div>
+<footer class="ft"><span class="note" dir="auto"></span><span class="brand">bracket-md</span></footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.sheet').forEach(function(s){var st=s.querySelector('.stage'),b=s.querySelector('.bracket');if(!st||!b)return;var cs=getComputedStyle(st);var aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);var k=Math.min(aw/(+b.getAttribute('data-w')),ah/(+b.getAttribute('data-h')),+b.getAttribute('data-max')||1.5);k=Math.floor(k*1000)/1000;s.style.setProperty('--s',String(k));s.setAttribute('data-scale',String(k));if(!(k>0&&st.scrollHeight<=st.clientHeight+1&&st.scrollWidth<=st.clientWidth+1&&s.scrollHeight<=s.clientHeight+1))bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

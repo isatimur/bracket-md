@@ -1,0 +1,33 @@
+# Eight players, single elimination, finished. Scores are games won.
+event: Fernhill Chess Club Autumn Knockout
+kicker: Fernhill Chess Club
+subtitle: Seeded by club rating. One game decides each round.
+date: Saturdays in October
+venue: The Old Reading Room
+format: single
+theme: club
+lang: en
+
+entrants:
+  - { name: Ines Marlow, seed: 1 }
+  - { name: Tobias Wren, seed: 2 }
+  - { name: Priya Ashworth, seed: 3 }
+  - { name: Callum Frost, seed: 4 }
+  - { name: Odile Brandt, seed: 5 }
+  - { name: Mateo Quill, seed: 6 }
+  - { name: Hana Okafor, seed: 7 }
+  - { name: Rupert Vale, seed: 8 }
+
+rounds:
+  - { date: Sat 3 Oct }
+  - { date: Sat 10 Oct }
+  - { date: Sat 17 Oct }
+
+results:
+  - { players: [Ines Marlow, Rupert Vale], score: 1-0 }
+  - { players: [Callum Frost, Odile Brandt], score: 0-1 }
+  - { players: [Tobias Wren, Hana Okafor], score: 1-0 }
+  - { players: [Priya Ashworth, Mateo Quill], score: 1-0 }
+  - { players: [Ines Marlow, Odile Brandt], score: 1-0 }
+  - { players: [Tobias Wren, Priya Ashworth], score: 0-1 }
+  - { players: [Ines Marlow, Priya Ashworth], score: 1-0 }

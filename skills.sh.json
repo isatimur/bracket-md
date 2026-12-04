@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Bracket MD",
+      "description": "List the players and get a tournament bracket ready to print or fill in.",
+      "skills": ["bracket-md"]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Thirty-two entrants, so the bracket prints two-sided with the final in the middle.
+# The entrants are Korean words used as player tags. Scores are maps won.
+event: Aurora Cup Invitational
+kicker: Open qualifier finals
+subtitle: Best of three maps, best of five from the semifinals
+date: Sat 21 and Sun 22 November
+venue: Harbour Hall, Studio 2
+format: single
+theme: neon
+paper: a3
+lang: ko
+
+entrants:
+  - 별빛
+  - 새벽
+  - 도깨비
+  - 여우
+  - 바람
+  - 구름
+  - 호랑이
+  - 달토끼
+  - 노을
+  - 은하수
+  - 파도
+  - 솔바람
+  - 단풍
+  - 해오라기
+  - 늑대
+  - 불꽃
+  - 서리
+  - 번개
+  - 이슬
+  - 메아리
+  - 금강
+  - 소나무
+  - 진달래
+  - 청룡
+  - 백호
+  - 현무
+  - 주작
+  - 한라
+  - 설악
+  - 지리
+  - 무궁화
+  - 가람
+
+rounds:
+  - { date: Sat 10:00 }
+  - { date: Sat 14:00 }
+  - { date: Sun 11:00 }
+  - { date: Sun 14:00 }
+  - { date: Sun 18:00 }
+
+results:
+  - { players: [별빛, 가람], score: 2-0 }
+  - { players: [불꽃, 서리], score: 1-2 }
+  - { players: [달토끼, 백호], score: 2-0 }
+  - { players: [노을, 청룡], score: 1-2 }
+  - { players: [여우, 설악], score: 2-0 }
+  - { players: [단풍, 메아리], score: 2-1 }
+  - { players: [바람, 한라], score: 2-0 }
+  - { players: [솔바람, 금강], score: 1-2 }
+  - { players: [새벽, 무궁화], score: 2-0 }
+  - { players: [늑대, 번개], score: 2-0 }
+  - { players: [호랑이, 현무], score: 2-1 }
+  - { players: [은하수, 진달래], score: 2-0 }
+  - { players: [도깨비, 지리], score: 2-0 }
+  - { players: [해오라기, 이슬], score: 1-2 }
+  - { players: [구름, 주작], score: 2-0 }
+  - { players: [파도, 소나무], score: 2-1 }
+  - { players: [별빛, 서리], score: 2-0 }
+  - { players: [달토끼, 청룡], score: 2-1 }
+  - { players: [여우, 단풍], score: 2-0 }
+  - { players: [바람, 금강], score: 2-1 }
+  - { players: [새벽, 늑대], score: 2-0 }
+  - { players: [호랑이, 은하수], score: 1-2 }
+  - { players: [도깨비, 이슬], score: 2-0 }
+  - { players: [구름, 파도], score: 2-0 }
+  - { players: [별빛, 달토끼], score: 3-1 }
+  - { players: [여우, 바람], score: 2-3 }
+  - { players: [새벽, 은하수], score: 3-0 }

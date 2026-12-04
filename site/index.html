@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket MD · List the players and get a tournament bracket ready to print or fill in.</title>
+<meta name="description" content="List the players and get a tournament bracket ready to print or fill in. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/bracket-md/">
+<meta name="theme-color" content="#0d0e0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bracket MD">
+<meta property="og:description" content="List the players and get a tournament bracket ready to print or fill in.">
+<meta property="og:url" content="https://isatimur.github.io/bracket-md/">
+<meta property="og:image" content="https://isatimur.github.io/bracket-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Bracket MD: List the players and get a tournament bracket ready to print or fill in.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top dark">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="bracket-md home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#c8f031"/><g fill="none" stroke="#0d0e0b" stroke-width="5" stroke-linecap="square"><path d="M10 16h14v12H10M10 36h14v12H10"/><path d="M24 22h10v20H24"/><path d="M34 32h20"/></g></svg>bracket-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/bracket-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark" style="padding-bottom:0" aria-labelledby="hero-title">
+    <div class="wrap hero-grid" style="padding-bottom:84px">
+      <div>
+        <p class="tag eyebrow">Open-source agent skill</p>
+        <h1 id="hero-title">List the players and get a <mark>tournament bracket</mark> ready to print or fill in.</h1>
+        <p class="lede">Give your coding agent the names. It seeds them, adds the byes, draws the lines, moves the winners along and leaves a slot for the champion.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/bracket-md">Read the source</a>
+        </div>
+        <p class="one-liner">npx github:isatimur/bracket-md render cup.yaml --out cup.html</p>
+      </div>
+      <div class="hero-art">
+        <a class="shot a" href="examples/esports-invitational-32-neon.html"><img src="shots/esports-invitational-32.jpg" width="1685" height="1191" alt="A 32-entrant two-sided bracket in the neon theme, with Korean player tags, the final in the middle and a champion slot above it"></a>
+        <a class="shot b" href="examples/chess-club-8-club.html"><img src="shots/chess-club-8.jpg" width="1685" height="1191" alt="An eight-player chess knockout in the club theme: ivory paper, a chequerboard border and the champion named"></a>
+        <a class="shot c" href="examples/cookie-bake-off-16-bake.html"><img src="shots/cookie-bake-off-16.jpg" width="1685" height="1191" alt="A sixteen-entry cookie bake-off bracket in the kids theme, with round pills and sprinkles"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <p>One list of names. Four kinds of sheet.</p>
+      <ul>
+        <li>Single elimination + byes</li>
+        <li>Double elimination</li>
+        <li>Round robin table</li>
+        <li>Blank, to fill in</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">How it works</span>
+        <h2 id="how-title">Three steps. No bracket maths.</h2>
+        <p>The agent writes a small YAML file. The engine does the seeding, the byes and the results. You print the page.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Say who plays</h3>
+          <p>Paste the names, or just say how many. Add seeds and results when you have them.</p>
+<pre><span class="k">event:</span> Fernhill Chess Club Autumn Knockout
+<span class="k">format:</span> single
+<span class="k">entrants:</span>
+  - { name: Ines Marlow, seed: 1 }
+  - { name: Tobias Wren, seed: 2 }
+  <span class="c"># ...</span>
+<span class="k">results:</span>
+  - { players: [Ines Marlow, Rupert Vale], score: 1-0 }</pre>
+        </div>
+        <div class="step">
+          <h3>Check it</h3>
+          <p>The check finds a result that names a game which does not exist, and says how to fix it.</p>
+<pre>$ bracket-md validate cup.yaml
+ok: cup.yaml is valid
+  (8 entrants, 7 games, 7 played)
+
+$ bracket-md matches cup.yaml
+  1  Quarterfinals  Ines Marlow v Rupert Vale</pre>
+        </div>
+        <div class="step">
+          <h3>Print it or fill it in</h3>
+          <p>Pick a theme, then print on A4, Letter or A3. Add <code>--blank</code> for an empty copy.</p>
+<pre>$ bracket-md render cup.yaml \
+    --theme club
+wrote cup.html: theme club,
+  paper A4
+
+$ bracket-md render cup.yaml --blank</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="themes-band" id="formats" aria-labelledby="fmt-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Formats</span>
+        <h2 id="fmt-title">Every sheet is real output.</h2>
+        <p>Open any picture to see the page itself. Winners move along as results come in.</p>
+      </div>
+      <div class="formats">
+        <a class="fmt" href="examples/chess-club-8-club.html">
+          <span class="shot"><img src="shots/chess-club-8.jpg" width="1685" height="1191" loading="lazy" alt="Single elimination for eight players with seeds, scores, round dates and the champion"></span>
+          <h3>Single elimination <span>8 players</span></h3>
+          <p>1 plays 8, 4 plays 5. Winners advance. The champion has a slot.</p>
+        </a>
+        <a class="fmt" href="examples/game-night-double-8-arena.html">
+          <span class="shot"><img src="shots/game-night-double-8.jpg" width="1685" height="1191" loading="lazy" alt="Double elimination for eight players: a winners bracket, a losers bracket and a grand final with a reset game"></span>
+          <h3>Double elimination <span>8 players</span></h3>
+          <p>A losers bracket, a grand final, and a reset game only if it is needed.</p>
+        </a>
+        <a class="fmt" href="examples/pub-quiz-league-6-chalk.html">
+          <span class="shot"><img src="shots/pub-quiz-league-6.jpg" width="1685" height="1191" loading="lazy" alt="A six-team round robin cross table with points, positions and a fixtures list by week"></span>
+          <h3>Round robin <span>6 teams</span></h3>
+          <p>A cross table with points and positions, and the fixtures by week.</p>
+        </a>
+        <a class="fmt" href="examples/blank-office-pool-16-arena.html">
+          <span class="shot"><img src="shots/blank-office-pool-16.jpg" width="1685" height="1191" loading="lazy" alt="A blank sixteen-slot bracket with write-in lines and seed numbers, ready to print"></span>
+          <h3>Blank bracket <span>16 slots</span></h3>
+          <p>Write-in lines for an office pool or a school day. Seeds and byes stay in place.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Five themes</span>
+        <h2 id="themes-title">Pick the look that fits the room.</h2>
+        <p>Each theme has its own type, shapes and colour. The agent shows you all five side by side before you choose.</p>
+      </div>
+      <div class="themes">
+        <figure>
+          <a class="shot" href="examples/office-ping-pong-12-arena.html"><img src="shots/office-ping-pong-12.jpg" width="1685" height="1191" loading="lazy" alt="Arena theme: a midnight-blue sports broadcast bracket with slanted condensed italics and gold score tags"></a>
+          <figcaption><b>Arena broadcast</b><code>arena</code> Midnight blue, slanted type, gold score bugs.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/chess-club-8-club.html"><img src="shots/chess-club-8.jpg" width="1685" height="1191" loading="lazy" alt="Club theme: ivory paper, Garamond small caps and a green chequerboard border"></a>
+          <figcaption><b>Chess club classic</b><code>club</code> Ivory, Garamond, a chequerboard border.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/esports-invitational-32-neon.html"><img src="shots/esports-invitational-32.jpg" width="1685" height="1191" loading="lazy" alt="Neon theme: near-black screen with cyan and magenta light and angular type"></a>
+          <figcaption><b>Esports neon</b><code>neon</code> Near-black, cyan and magenta glow.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/game-night-double-8-chalk.html"><img src="shots/game-night-double-8.jpg" width="1685" height="1191" loading="lazy" alt="Chalk theme: a pub chalkboard in a wooden frame with hand-lettered chalk in four colours"></a>
+          <figcaption><b>Pub quiz chalkboard</b><code>chalk</code> Slate, wooden frame, chalk lettering.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/cookie-bake-off-16-bake.html"><img src="shots/cookie-bake-off-16.jpg" width="1685" height="1191" loading="lazy" alt="Bake theme: butter-cream paper with sprinkles, rounded sticker boxes and coloured round pills"></a>
+          <figcaption><b>Kids' bake-off</b><code>bake</code> Sprinkles, round badges, sticker boxes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="themes-band" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Install</span>
+        <h2 id="install-title">Add it to your agent.</h2>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre>/plugin marketplace add isatimur/bracket-md
+/plugin install bracket-md@bracket-md</pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre>npx skills add isatimur/bracket-md</pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre>npx github:isatimur/bracket-md render cup.yaml --out cup.html</pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. <code>pdf</code> export works when Playwright is present; otherwise print to PDF from the browser.</p>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="ex-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Examples</span>
+        <h2 id="ex-title">Seven made-up events.</h2>
+        <p>Every name is invented. Each page is the engine's output, in the theme shown.</p>
+      </div>
+      <ul class="ex">
+        <li><a href="examples/chess-club-8-club.html"><b>Chess club knockout</b><span>8 players, finished, with a champion</span><em>club</em></a></li>
+        <li><a href="examples/office-ping-pong-12-arena.html"><b>Office ping pong cup</b><span>12 teams, so the top four seeds get byes</span><em>arena</em></a></li>
+        <li><a href="examples/cookie-bake-off-16-bake.html"><b>Cookie bake-off</b><span>16 entries, with a third-place game</span><em>bake</em></a></li>
+        <li><a href="examples/pub-quiz-league-6-chalk.html"><b>Pub quiz league</b><span>6 teams, round robin, points table</span><em>chalk</em></a></li>
+        <li><a href="examples/esports-invitational-32-neon.html"><b>Esports invitational</b><span>32 entries, two-sided, Korean player tags</span><em>neon</em></a></li>
+        <li><a href="examples/game-night-double-8-arena.html"><b>Game night showdown</b><span>8 players, double elimination, bracket reset</span><em>arena</em></a></li>
+        <li><a href="examples/blank-office-pool-16-arena.html"><b>Office pool, blank</b><span>16 slots with write-in lines</span><em>blank</em></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot-row">
+    <p class="wordmark">bracket-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/bracket-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

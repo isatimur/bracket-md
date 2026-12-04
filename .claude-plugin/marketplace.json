@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "bracket-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "List the players and get a tournament bracket ready to print or fill in. Install via /plugin marketplace add isatimur/bracket-md or npx skills add isatimur/bracket-md.",
+  "plugins": [
+    {
+      "name": "bracket-md",
+      "source": "./",
+"description": "bracket-md skill: player list → YAML → validate → theme previews → one print-ready bracket.",
+      "homepage": "https://isatimur.github.io/bracket-md/",
+      "license": "MIT",
+      "keywords": ["tournament-bracket", "sports", "printable", "agent-skill"]
+    }
+  ]
+}

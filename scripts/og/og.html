@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bracket MD social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #0d0e0b; color: #f1efe8; font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif; position: relative; }
+  .grid { position: absolute; inset: 0; opacity: .55; background: linear-gradient(#2a2d22 2px, transparent 2px) 0 0 / 120px 80px, linear-gradient(90deg, #2a2d22 2px, transparent 2px) 0 0 / 120px 80px; }
+  .copy { position: absolute; left: 70px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .name { font: 500 22px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #c8f031; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-weight: 800; font-size: 92px; line-height: .94; letter-spacing: -.03em; }
+  h1 span { color: #0d0e0b; background: #c8f031; padding: 0 .1em; }
+  p { font: 500 29px/1.3 Arial, sans-serif; color: #cfcdc2; max-width: 520px; }
+  .tags { font: 500 17px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; display: flex; gap: 12px; margin-top: 6px; color: #f1efe8; }
+  .tags b { border: 2px solid #55574d; padding: 9px 12px; border-radius: 99px; font-weight: 500; }
+  .shot { position: absolute; width: 560px; border-radius: 6px; box-shadow: 0 0 0 2px #000, 0 26px 60px rgba(0,0,0,.6); display: block; }
+  .back { right: -150px; top: 70px; transform: rotate(5deg); }
+  .front { right: 40px; top: 250px; width: 520px; transform: rotate(-3deg); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #c8f031; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="copy">
+    <div class="name">bracket-md</div>
+    <h1>Bracket <span>MD</span></h1>
+    <p>List the players and get a tournament bracket ready to print or fill in.</p>
+    <div class="tags"><b>agent skill</b><b>zero-dep CLI</b><b>MIT</b></div>
+  </div>
+  <img class="shot back" src="../../site/shots/esports-invitational-32.jpg" alt="">
+  <img class="shot front" src="../../site/shots/chess-club-8.jpg" alt="">
+  <div class="bar"></div>
+</body>
+</html>

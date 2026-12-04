@@ -1,0 +1,47 @@
+# Sixteen cookies, head to head. The score is the number of tasting votes.
+event: Little Whisks Cookie Bake-Off
+kicker: Class 4B
+subtitle: Every cookie meets one other cookie. The judges vote.
+date: Friday 12 June
+venue: School hall
+format: single
+thirdPlace: true
+theme: bake
+
+entrants:
+  - Peanut Butter Pow
+  - Lemon Zest Zinger
+  - Double Choc Dream
+  - Cinnamon Swirl Sam
+  - Gingerbread Gus
+  - Sprinkle Surprise
+  - Maple Pecan Pete
+  - Coconut Crunch
+  - Snickerdoodle Sue
+  - Oatmeal Raisin Ruby
+  - Mint Choc Max
+  - Strawberry Shortcake Sal
+  - Butter Biscuit Ben
+  - Caramel Crackle
+  - Rainbow Chip Rosie
+  - White Choc Wally
+
+rounds:
+  - { date: 9:30 }
+  - { name: Quarterfinals, date: 10:15 }
+  - { date: 11:00 }
+  - { date: 11:30 }
+
+results:
+  - { players: [Peanut Butter Pow, White Choc Wally], score: 14-7 }
+  - { players: [Coconut Crunch, Snickerdoodle Sue], score: 10-11 }
+  - { players: [Cinnamon Swirl Sam, Butter Biscuit Ben], score: 12-9 }
+  - { players: [Gingerbread Gus, Strawberry Shortcake Sal], score: 13-8 }
+  - { players: [Lemon Zest Zinger, Rainbow Chip Rosie], score: 11-12 }
+  - { players: [Maple Pecan Pete, Oatmeal Raisin Ruby], score: 10-9 }
+  - { players: [Double Choc Dream, Caramel Crackle], score: 15-6 }
+  - { players: [Sprinkle Surprise, Mint Choc Max], score: 12-10 }
+  - { players: [Peanut Butter Pow, Snickerdoodle Sue], score: 13-9 }
+  - { players: [Cinnamon Swirl Sam, Gingerbread Gus], score: 11-12 }
+  - { players: [Rainbow Chip Rosie, Maple Pecan Pete], score: 10-12 }
+  - { players: [Double Choc Dream, Sprinkle Surprise], score: 14-8 }

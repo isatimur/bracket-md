@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "bracket-md",
+  "displayName": "Bracket MD",
+  "version": "0.1.0",
+  "description": "List the players and get a tournament bracket ready to print or fill in. Single and double elimination, round robin, blank brackets. One print-ready HTML file, five themes. Install: /plugin marketplace add isatimur/bracket-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/bracket-md/",
+  "repository": "https://github.com/isatimur/bracket-md",
+  "license": "MIT",
+  "keywords": ["tournament-bracket", "sports", "printable", "round-robin", "agent-skill", "claude-code", "claude-skill"]
+}
