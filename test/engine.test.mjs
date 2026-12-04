@@ -102,6 +102,12 @@ test('validate: required fields, unknown fields, limits, enums, lists', () => {
   assert.equal(validate(ev({ entrants: ['x'.repeat(30), 'B'] })).warnings.length, 1);
 });
 
+test('32 entrants warn about print size unless the paper is A3', () => {
+  assert.equal(validate(ev({ entrants: names(31) })).warnings.length, 0);
+  assert.match(validate(ev({ entrants: names(32) })).warnings.join(), /below 6 pt.*--paper a3/);
+  assert.equal(validate(ev({ entrants: names(32), paper: 'a3' })).warnings.length, 0);
+});
+
 test('unseeded entrants fill the free seeds in list order', () => {
   const { model } = validate({ event: 'x', entrants: ['A', { name: 'B', seed: 1 }, 'C'] });
   assert.deepEqual(model.entrants.map((e) => [e.name, e.seed]), [['B', 1], ['A', 2], ['C', 3]]);

@@ -43,7 +43,7 @@ Ask in one message for what you do not have yet:
 - the format: knockout (`single`), `double` elimination, or `roundrobin` (everyone plays everyone);
 - the names, with seeds if the user has them (seed 1 is the strongest);
 - results so far, if any;
-- the paper (A4 by default; use A3 above 32 entrants) and, for a blank copy, how many slots.
+- the paper (A4 by default; use A3 from 32 entrants up, because names print below 6 pt on A4 or Letter) and, for a blank copy, how many slots.
 
 If the user says "no questions", take the defaults: `single`, theme `arena`, paper `a4`, seeds in list order, no results. Say which defaults you took.
 
@@ -114,6 +114,6 @@ Tell the user the output path, the theme, the paper, how many games are played, 
 
 - **"do not meet in any game yet".** The result names two players who have not been paired. Record the earlier games first, or run `matches` and use the game number.
 - **Names look cut.** A name is longer than its box. Use a shorter form, or `--paper a3`.
-- **Text looks small.** Large brackets shrink to fit one page. Use `--paper a3`.
+- **Text looks small.** Large brackets shrink to fit one page. With 32 entrants, names print at about 5.6 to 6 pt on A4 or Letter and about 8.6 pt on A3. Use `--paper a3` (or `paper: a3` in the YAML). The CLI warns when you forget.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
