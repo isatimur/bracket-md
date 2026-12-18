@@ -117,3 +117,11 @@ Tell the user the output path, the theme, the paper, how many games are played, 
 - **Text looks small.** Large brackets shrink to fit one page. With 32 entrants, names print at about 5.6 to 6 pt on A4 or Letter and about 8.6 pt on A3. Use `--paper a3` (or `paper: a3` in the YAML). The CLI warns when you forget.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
+
+## Related skills
+
+When the job grows past bracket-md, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/bracket-md.
+
+- `scoresheet-md`, when each match needs a score sheet: `/plugin install scoresheet-md@artifacts`
+- `lineup-md`, when teams need lineup cards: `/plugin install lineup-md@artifacts`
+- `certificate-md`, when the winner gets a certificate: `/plugin install certificate-md@artifacts`
